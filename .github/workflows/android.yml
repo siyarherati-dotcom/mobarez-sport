@@ -26,6 +26,9 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Install Android SDK
         uses: android-actions/setup-android@v4
         with:
@@ -43,6 +46,25 @@ jobs:
 
       - name: Add Android platform
         run: npx cap add android
+
+      - name: Configure Maven mirror
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          mirror = "maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }"
+
+          for name in ("android/settings.gradle", "android/build.gradle"):
+              path = Path(name)
+              if path.exists():
+                  content = path.read_text()
+                  if mirror not in content:
+                      content = content.replace(
+                          "mavenCentral()",
+                          mirror + "\n        mavenCentral()"
+                      )
+                      path.write_text(content)
+          PY
 
       - name: Sync Android project
         run: npx cap sync android
