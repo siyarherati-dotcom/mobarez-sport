@@ -1,3 +1,4 @@
+
 name: Build Mobarez Sport APK
 
 on:
@@ -26,7 +27,13 @@ jobs:
           java-version: 21
 
       - name: Install Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
 
       - name: Install dependencies
         run: npm install
@@ -44,11 +51,10 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Mobarez-Sport-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
