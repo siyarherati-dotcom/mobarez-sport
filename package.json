@@ -1,0 +1,17 @@
+
+{
+  "name": "mobarez-sport",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobarez Sport Android App",
+  "scripts": {
+    "build": "mkdir -p www && cp index.html www/index.html"
+  },
+  "dependencies": {
+    "@capacitor/core": "9.1.1",
+    "@capacitor/android": "9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.1.1"
+  }
+}
